@@ -37,8 +37,8 @@ def resume_facture(l, t, c=None):
     for x in l:
         s = s + x[1] * x[2]
     r = 0
-    if s > 100:
-        if s > 500:
+    if s >= 100:
+        if s >= 500:
             r = 10
         else:
             r = 5
