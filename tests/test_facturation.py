@@ -24,16 +24,18 @@ def test_port_offert_a_partir_de_50_euros():
 # --- À compléter (TP 1) ------------------------------------------------------
 
 def test_remise_volume_5_pourcent():
-    pytest.fail("TODO : une facture de 200 EUR HT doit recevoir 5 % de remise")
+    attendu = 200 * 0.95 * 1.2  # TODO : 200 EUR -> remise -> port ? -> TVA ?
+    assert calcul_facture([("a", 200.0, 1)], "standard") == pytest.approx(attendu)
 
 
 def test_remise_volume_valeur_limite_100():
-    pytest.fail("TODO : et pile 100 EUR ? Relisez la spécification (>= ou > ?)")
-
+    attendu = 100 * 0.95 * 1.2   # TODO
+    assert calcul_facture([("a", 100.0, 1)], "standard") == pytest.approx(attendu)
 
 def test_facture_vide_refusee():
-    pytest.fail("TODO : une liste de lignes vide doit lever ValueError")
-
+    # TODO : utilisez pytest.raises comme dans l'exercice 1.1
+    with pytest.raises(ValueError):
+        calcul_facture([], "")
 
 # --- À compléter (TD) --------------------------------------------------------
 # Ajoutez ici vos tests issus de votre tableau de partitions / valeurs limites.

@@ -7,8 +7,8 @@ def calcul_facture(l, t, c=None):
     s = 0
     for x in l:
         s = s + x[1] * x[2]
-    if s > 100:
-        if s > 500:
+    if s >= 100:
+        if s >= 500:
             s = s * 0.90
         else:
             s = s * 0.95
