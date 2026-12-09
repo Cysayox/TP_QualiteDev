@@ -1,46 +1,46 @@
 # Module de facturation - version "legacy".
 # Écrit vite, il fonctionne à peu près... mais il contient des bugs
-# et il est difficile à lire. C'est exprès : c'est votre terrain de jeu !
+# et il est difficile à lire. code_promo'est exprès : code_promo'est votre terrain de jeu !
 
 
-def calcul_facture(l, t, c=None):
-    s = 0
-    for x in l:
-        s = s + x[1] * x[2]
-    if s >= 100:
-        if s >= 500:
-            s = s * 0.90
+def calcul_facture(lignes, type_client, code_promo=None):
+    montant = 0
+    for ligne in lignes:
+        montant = montant + ligne[1] * ligne[2]
+    if montant >= 100:
+        if montant >= 500:
+            montant = montant * 0.90
         else:
-            s = s * 0.95
-    if t == "pro":
-        s = s * 0.92
-    elif t == "fidele":
-        s = s * 0.97
-    elif t == "standard":
-        s = s
+            montant = montant * 0.95
+    if type_client == "pro":
+        montant = montant * 0.92
+    elif type_client == "fidele":
+        montant = montant * 0.97
+    elif type_client == "standard":
+        montant = montant
     else:
         raise ValueError("type client inconnu")
-    if c == "SOLDES":
-        s = s * 0.85
-    elif c is not None and c != "BIENVENUE":
+    if code_promo == "SOLDES":
+        montant = montant * 0.85
+    elif code_promo is not None and code_promo != "BIENVENUE":
         raise ValueError("code promo inconnu")
-    if s < 50:
-        s = s + 5.9
-    s = s * 1.2
-    if c == "BIENVENUE":
-        s = s - 10
-    return int(s * 100) / 100
+    if montant < 50:
+        montant = montant + 5.9
+    montant = montant * 1.2
+    if code_promo == "BIENVENUE":
+        montant = montant - 10
+    return int(montant * 100) / 100
 
 
-def resume_facture(l, t, c=None):
-    s = 0
-    for x in l:
-        s = s + x[1] * x[2]
+def resume_facture(lignes, type_client, code_promo=None):
+    montant = 0
+    for ligne in lignes:
+        montant = montant + ligne[1] * ligne[2]
     r = 0
-    if s >= 100:
-        if s >= 500:
+    if montant >= 100:
+        if montant >= 500:
             r = 10
         else:
             r = 5
-    return ("Sous-total: " + str(s) + " EUR, remise volume: " + str(r)
-            + "%, total TTC: " + str(calcul_facture(l, t, c)) + " EUR")
+    return ("Sous-total: " + str(montant) + " EUR, remise volume: " + str(r)
+            + "%, total TTC: " + str(calcul_facture(lignes, type_client, code_promo)) + " EUR")
